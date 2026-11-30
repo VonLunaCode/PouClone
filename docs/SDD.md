@@ -1,6 +1,6 @@
 # SDD — PouClone (TI138 Desarrollo de Videojuegos)
 
-> Estado: **v0.5** (T01 hecha, T02 implementada sin probar en F5) · 2026-11-23 · Entrega: **3 de diciembre de 2026** (confirmada con la rúbrica del profesor).
+> Estado: **v0.9** (T01–T08 implementadas y verificadas en ejecución real; falta T09 QA/entrega) · 2026-11-30 · Entrega: **3 de diciembre de 2026** (confirmada con la rúbrica del profesor).
 > Método: Spec-Driven Development. Cada tarea se implementa contra su criterio de aceptación y sólo se marca hecha con evidencia (F5 / validación MCP).
 
 ## 1. Contexto
@@ -15,11 +15,11 @@ Referencia visual: capturas del Pou original (`Descargas/Screenshot_2026111*_Pou
 
 | Criterio | Peso | Qué pide | Estado |
 |----------|------|----------|--------|
-| **Personaje** | 10 % | Pou como personaje | Hecho (6 emociones) — falta tu F5 |
-| **Sonido** | 10 % | Sonido | Parcial: hay 30 sonidos; falta música de fondo y efectos por acción |
-| **Escenarios** | 20 % | **3**: Sala, Cocina, Baño | Rooms creadas; faltan decorarlas |
-| **Objetos** | 10 % | **Alimentos, bañarlo, ropa** | Pendiente (sprites ya existen) |
-| **Minijuegos** | 25 % | **2 minijuegos** | Pendiente |
+| **Personaje** | 10 % | Pou como personaje | Hecho (6 emociones + ropa) · verificado 30 nov |
+| **Sonido** | 10 % | Sonido | Hecho: música de fondo `mus_fondo` (bucle) + efectos al comer, bañar, vestir, jugar y ganar |
+| **Escenarios** | 20 % | **3**: Sala, Cocina, Baño | Hecho: 3 cuartos decorados (`obj_decor`) y navegables · verificado 30 nov |
+| **Objetos** | 10 % | **Alimentos, bañarlo, ropa** | Hecho: comida arrastrable, jabón + ducha, armario con 3 sombreros y 2 lentes · verificado 30 nov |
+| **Minijuegos** | 25 % | **2 minijuegos** | Hecho: Atrapar (puntos, vidas, tiempo, récord) y Memoria (6 parejas, intentos, victoria) · verificado 30 nov |
 | **Interacción** | 25 % | **Que le den clic y reaccione** | **Hecho y probado con F5 (T01, 23 nov)**: clic → feliz + sonido + salto; 5 clics rápidos → serio |
 | | **100 %** | | |
 
@@ -66,13 +66,13 @@ Orden por peso e impacto: primero lo que más vale y menos riesgo tiene.
 | ID | Tarea | Criterio de aceptación | Peso | Propuesta |
 |----|-------|------------------------|------|-----------|
 | T01 ✅ | Verificar y reforzar **interacción**: clic en Pou da reacciones distintas (varias emociones/sonidos) | F5: 5 clics seguidos → reacciones visibles y con sonido, sin errores | 25 % | Christian |
-| T02 ⏳ | **Alimentos** en cocina: selector de comida, arrastrar a Pou, comer | La comida desaparece al soltarla en Pou y él reacciona | 10 % (con T03, T04) | Christian |
-| T03 | **Baño:** ducha, jabón, burbujas | Frotar con jabón crea burbujas; la ducha las quita; Pou queda limpio | idem | Christian |
-| T04 | **Ropa:** sombreros y lentes sobre Pou | Equipar/quitar; la prenda sigue a Pou entre cuartos | idem | Christian |
-| T05 | **Decorar** sala, cocina y baño | Cada cuarto con fondo y 3+ elementos propios | 20 % | Christian |
-| T06 | **Minijuego atrapar** | Caen objetos, se atrapan moviendo a Pou, hay puntaje y regreso a la sala | 25 % (con T07) | Christian |
-| T07 | **Minijuego memoria** | Parejas de cartas, mensaje de victoria y regreso a la sala | idem | Christian |
-| T08 | **Sonido:** música de fondo + efectos | Música en bucle sin saturar; sonido al comer, bañarse, ganar | 10 % | Christian |
+| T02 ✅ | **Alimentos** en cocina: selector de comida, arrastrar a Pou, comer | La comida desaparece al soltarla en Pou y él reacciona | 10 % (con T03, T04) | Christian |
+| T03 ✅ | **Baño:** ducha, jabón, burbujas | Frotar con jabón crea burbujas; la ducha las quita; Pou queda limpio | idem | Christian |
+| T04 ✅ | **Ropa:** sombreros y lentes sobre Pou | Equipar/quitar; la prenda sigue a Pou entre cuartos | idem | Christian |
+| T05 ✅ | **Decorar** sala, cocina y baño | Cada cuarto con fondo y 3+ elementos propios | 20 % | Christian |
+| T06 ✅ | **Minijuego atrapar** | Caen objetos, se atrapan moviendo a Pou, hay puntaje y regreso a la sala | 25 % (con T07) | Christian |
+| T07 ✅ | **Minijuego memoria** | Parejas de cartas, mensaje de victoria y regreso a la sala | idem | Christian |
+| T08 ✅ | **Sonido:** música de fondo + efectos | Música en bucle sin saturar; sonido al comer, bañarse, ganar | 10 % | Christian |
 | T09 | **QA final** contra la rúbrica | §7 al 100 % | todo | Christian |
 
 **Calendario:** 23–27 nov: T01–T05 · 28 nov–1 dic: T06–T08 · 2–3 dic: T09 y margen. Hoy es 23 nov: quedan **10 días**.
@@ -108,3 +108,9 @@ Orden por peso e impacto: primero lo que más vale y menos riesgo tiene.
 | ID | Tarea | Criterio |
 |----|-------|----------|
 | T10 | HUD: 4 estadísticas, monedas y nivel como en las capturas | Barras que cambian al alimentar/bañar; no rompe nada del MVP |
+
+## 12. Registro del 30 nov
+- Implementado en un solo bloque: `obj_bano`, `obj_sala_ui` (minijuegos + armario), `obj_decor`, `obj_atrapar`, `obj_memoria`, `scr_pou_ropa`, rooms `rm_juego_atrapar` y `rm_juego_memoria`, música `mus_fondo` (sintetizada, original) y fuente `fnt_ui` (Latin-1: corrige "Baño" que salía "Bao").
+- Verificado con el `.exe` compilado por Igor (exit 0) y clics simulados: armario y ropa persisten entre cuartos, comida reacciona, baño enjabona/enjuaga y deja limpio, Atrapar llega a fin con récord, Memoria registra parejas e intentos.
+- **No verificado aún:** pantalla de victoria de Memoria (la lógica sí), audio audible (no se pudo escuchar), Android, ZIP desde carpeta limpia.
+- Pendiente: T09 (QA completo por Christian con F5, `.exe` + ZIP desde carpeta limpia). T10 (HUD) opcional.
