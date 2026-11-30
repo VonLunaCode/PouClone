@@ -10,6 +10,7 @@
   },
   "defaultScriptType":0,
   "Folders":[
+    {"$GMFolder":"","%Name":"Fonts","folderPath":"folders/Fonts.yy","name":"Fonts","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Objects","folderPath":"folders/Objects.yy","name":"Objects","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Rooms","folderPath":"folders/Rooms.yy","name":"Rooms","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Scripts","folderPath":"folders/Scripts.yy","name":"Scripts","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -462,6 +463,72 @@
         "name": "obj_cocina",
         "path": "objects/obj_cocina/obj_cocina.yy"
       }
+    },
+    {
+      "id": {
+        "name": "scr_pou_ropa",
+        "path": "scripts/scr_pou_ropa/scr_pou_ropa.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_decor",
+        "path": "objects/obj_decor/obj_decor.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_bano",
+        "path": "objects/obj_bano/obj_bano.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_sala_ui",
+        "path": "objects/obj_sala_ui/obj_sala_ui.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_atrapar",
+        "path": "objects/obj_atrapar/obj_atrapar.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_memoria",
+        "path": "objects/obj_memoria/obj_memoria.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_juego_atrapar",
+        "path": "rooms/rm_juego_atrapar/rm_juego_atrapar.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_juego_memoria",
+        "path": "rooms/rm_juego_memoria/rm_juego_memoria.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "mus_fondo",
+        "path": "sounds/mus_fondo/mus_fondo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "fnt_ui",
+        "path": "fonts/fnt_ui/fnt_ui.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_ui",
+        "path": "scripts/scr_ui/scr_ui.yy"
+      }
     }
   ],
   "resourceType":"GMProject",
@@ -470,6 +537,8 @@
     {"roomId":{"name":"rm_sala","path":"rooms/rm_sala/rm_sala.yy",},},
     {"roomId":{"name":"rm_cocina","path":"rooms/rm_cocina/rm_cocina.yy",},},
     {"roomId":{"name":"rm_bano","path":"rooms/rm_bano/rm_bano.yy",},},
+    {"roomId":{"name":"rm_juego_atrapar","path":"rooms/rm_juego_atrapar/rm_juego_atrapar.yy",},},
+    {"roomId":{"name":"rm_juego_memoria","path":"rooms/rm_juego_memoria/rm_juego_memoria.yy",},},
   ],
   "templateType":null,
   "TextureGroups":[

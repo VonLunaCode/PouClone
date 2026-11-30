@@ -9,6 +9,7 @@ draw_ellipse(x - 155, home_y - 12, x + 155, home_y + 14, false);
 draw_set_alpha(1);
 draw_set_color(c_white);
 draw_sprite_ext(sprite_index, image_index, x, y + jump_y, _sx, _sy, 0, c_white, 1);
+pou_dibujar_ropa(x, y + jump_y, _sx, _sy);
 if (mostrar_selector) {
     draw_set_halign(fa_center);
     draw_set_valign(fa_middle);

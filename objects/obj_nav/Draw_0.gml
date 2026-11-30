@@ -9,8 +9,8 @@ for (var _i = 0; _i < array_length(doors); _i++) {
     var _d = doors[_i];
     var _col = (hover == _i) ? c_white : c_ltgray;
     draw_sprite_ext(spr_puerta, 0, _d.x, _d.y, door_scale, door_scale, 0, _col, 1);
-    draw_text(_d.x, _d.y + _hh + 8, _d.label);
+    ui_texto(_d.x, _d.y + _hh + 6, _d.label, 1.2);
 }
 
-draw_text_transformed(room_width * 0.5, 24, room_title, 2, 2, 0);
+ui_texto(room_width * 0.5, 24, room_title, 2);
 draw_set_halign(fa_left);

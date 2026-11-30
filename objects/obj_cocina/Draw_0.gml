@@ -2,7 +2,7 @@
 draw_sprite_ext(spr_nevera, 0, nevera_x, nevera_y, 1.6, 1.6, 0, c_white, 1);
 
 if (bandeja_abierta) {
-    draw_set_alpha(0.55);
+    draw_set_alpha(0.72);
     draw_set_color(c_black);
     draw_roundrect(30, 870, 690, 1070, false);
     draw_set_alpha(1);
